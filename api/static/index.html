@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Hackathon Hub</title>
+<style>
+  body {
+    font-family: Arial, sans-serif;
+    background: #111;
+    color: #eee;
+    margin: 0;
+    padding: 40px;
+    text-align: center;
+  }
+  h1 {
+    font-size: 2.5em;
+    margin-bottom: 10px;
+  }
+  p.subtitle {
+    color: #aaa;
+    margin-bottom: 40px;
+  }
+  .grid {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 20px;
+    max-width: 900px;
+    margin: 0 auto;
+  }
+  .card {
+    background: #1e1e1e;
+    border: 1px solid #333;
+    border-radius: 10px;
+    padding: 25px;
+    width: 220px;
+    text-decoration: none;
+    color: #eee;
+    transition: transform 0.15s, border-color 0.15s;
+  }
+  .card:hover {
+    transform: translateY(-4px);
+    border-color: #4f8cff;
+  }
+  .card h2 {
+    font-size: 1.2em;
+    margin: 0 0 8px 0;
+  }
+  .card p {
+    color: #999;
+    font-size: 0.9em;
+    margin: 0;
+  }
+  .status {
+    margin-top: 40px;
+    color: #6f6;
+    font-size: 0.9em;
+  }
+</style>
+</head>
+<body>
+  <h1>🚀 Hackathon Hub</h1>
+  <p class="subtitle">Local AI infrastructure — powered by Ollama, FastAPI &amp; Caddy</p>
+
+  <div class="grid">
+    <a class="card" href="/problems">
+      <h2>📘 Problem Statements</h2>
+      <p>Select one persona and solve for them</p>
+    </a>
+    <a class="card" href="/docs">
+      <h2>📘 API Docs</h2>
+      <p>Try /chat, /vision, /upload</p>
+    </a>
+    <a class="card" href="/health">
+      <h2>💚 Server Status</h2>
+      <p>Check if services are up</p>
+    </a>
+    <a class="card" href="/uploads">
+      <h2>📦 Uploads</h2>
+      <p>Team submissions</p>
+    </a>
+    <a class="card" href="/apps">
+      <h2>🌐 Hosted Apps</h2>
+      <p>Live team projects</p>
+    </a>
+  </div>
+
+  <p class="status">✅ Hub is online</p>
+</body>
+</html>

@@ -1,0 +1,496 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Case Files — Hackathon Problem Statements</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,700&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --paper: #14161a;
+    --paper-raised: #1c1f25;
+    --card: #f4efe4;
+    --card-shadow: #0a0b0d;
+    --ink: #201a12;
+    --ink-soft: #55503f;
+    --amber: #e0a458;
+    --amber-deep: #b8843d;
+    --thread: #3a3f4a;
+    --text-lo: #8b90a0;
+    --text-hi: #eceef2;
+    --tab-blue: #4a6fa5;
+    --tab-green: #5c8a6a;
+    --tab-rose: #a5586a;
+    --tab-violet: #7a6aa5;
+    --tab-gold: #a58a4a;
+  }
+
+  * { box-sizing: border-box; }
+
+  body {
+    margin: 0;
+    background:
+      radial-gradient(ellipse at top, #1a1d23 0%, var(--paper) 60%);
+    color: var(--text-hi);
+    font-family: 'Inter', sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .wrap {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 64px 32px 100px;
+  }
+
+  /* ---------- Header ---------- */
+  header {
+    margin-bottom: 56px;
+    border-bottom: 1px solid var(--thread);
+    padding-bottom: 40px;
+  }
+
+  .eyebrow {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 12px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--amber);
+    margin-bottom: 18px;
+  }
+
+  h1 {
+    font-family: 'Fraunces', serif;
+    font-weight: 600;
+    font-size: clamp(2.4rem, 5vw, 4rem);
+    line-height: 1.05;
+    margin: 0 0 20px;
+    color: var(--text-hi);
+    max-width: 14ch;
+  }
+
+  header p.lede {
+    font-size: 1.08rem;
+    line-height: 1.6;
+    color: var(--text-lo);
+    max-width: 62ch;
+    margin: 0 0 32px;
+  }
+
+  .criteria-row {
+    display: flex;
+    gap: 14px;
+    flex-wrap: wrap;
+  }
+
+  .criteria-chip {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 12.5px;
+    color: var(--text-hi);
+    background: var(--paper-raised);
+    border: 1px solid var(--thread);
+    padding: 9px 16px;
+    border-radius: 3px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .criteria-chip .dot {
+    width: 6px; height: 6px;
+    border-radius: 50%;
+    background: var(--amber);
+    flex-shrink: 0;
+  }
+
+  /* ---------- Section labels ---------- */
+  .section-label {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 12px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--text-lo);
+    margin: 0 0 22px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .section-label::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: var(--thread);
+  }
+
+  /* ---------- Card drawer ---------- */
+  .drawer {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 22px;
+    margin-bottom: 72px;
+  }
+
+  .card {
+    position: relative;
+    background: var(--card);
+    color: var(--ink);
+    border-radius: 3px;
+    cursor: pointer;
+    box-shadow: 0 10px 0 -4px var(--card-shadow), 0 14px 24px rgba(0,0,0,0.35);
+    transition: transform 0.22s cubic-bezier(.2,.8,.2,1), box-shadow 0.22s;
+    padding: 26px 22px 22px;
+    min-height: 210px;
+    display: flex;
+    flex-direction: column;
+    border-top: 30px solid var(--tab-color);
+  }
+
+  .card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 16px 0 -4px var(--card-shadow), 0 26px 34px rgba(0,0,0,0.42);
+  }
+
+  .card:focus-visible {
+    outline: 3px solid var(--amber);
+    outline-offset: 3px;
+  }
+
+  .card .tab-label {
+    position: absolute;
+    top: -22px;
+    left: 22px;
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.08em;
+    color: #fff;
+    text-transform: uppercase;
+  }
+
+  .case-no {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 11.5px;
+    color: var(--ink-soft);
+    margin-bottom: 14px;
+  }
+
+  .card h3 {
+    font-family: 'Fraunces', serif;
+    font-size: 1.65rem;
+    font-weight: 600;
+    margin: 0 0 4px;
+    line-height: 1.1;
+  }
+
+  .card .role {
+    font-size: 13px;
+    color: var(--ink-soft);
+    font-weight: 500;
+    margin-bottom: 14px;
+  }
+
+  .card p.teaser {
+    font-size: 14.5px;
+    line-height: 1.55;
+    margin: 0;
+    color: #3a3325;
+    flex: 1;
+  }
+
+  .card .expand-hint {
+    margin-top: 16px;
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 11px;
+    color: var(--amber-deep);
+    letter-spacing: 0.04em;
+  }
+
+  /* ---------- Modal / full case file ---------- */
+  .overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(8,9,11,0.78);
+    backdrop-filter: blur(3px);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    z-index: 50;
+    padding: 24px;
+  }
+  .overlay.open { display: flex; }
+
+  .modal {
+    background: var(--card);
+    color: var(--ink);
+    max-width: 560px;
+    width: 100%;
+    border-radius: 4px;
+    padding: 40px 36px 34px;
+    position: relative;
+    border-top: 10px solid var(--tab-color);
+    max-height: 84vh;
+    overflow-y: auto;
+  }
+
+  .modal .close-btn {
+    position: absolute;
+    top: 16px; right: 16px;
+    background: none;
+    border: none;
+    font-size: 20px;
+    color: var(--ink-soft);
+    cursor: pointer;
+    width: 32px; height: 32px;
+  }
+
+  .modal .case-no { margin-bottom: 18px; }
+  .modal h3 { font-size: 2rem; margin-bottom: 2px; }
+  .modal .role { margin-bottom: 22px; font-size: 14px; }
+  .modal p.full-desc {
+    font-size: 15.5px;
+    line-height: 1.7;
+    color: #2c2617;
+    margin: 0 0 26px;
+  }
+
+  .select-btn {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 13px;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    background: var(--ink);
+    color: var(--card);
+    border: none;
+    padding: 13px 22px;
+    border-radius: 3px;
+    cursor: pointer;
+    width: 100%;
+  }
+  .select-btn:hover { background: #3a3221; }
+
+  /* ---------- Filmstrip (deliverable) ---------- */
+  .filmstrip {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 2px;
+    background: var(--thread);
+    border-radius: 4px;
+    overflow: hidden;
+    margin-bottom: 72px;
+  }
+
+  .frame {
+    background: var(--paper-raised);
+    padding: 26px 20px 24px;
+    min-height: 168px;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .frame .frame-no {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 26px;
+    color: var(--thread);
+    font-weight: 500;
+    margin-bottom: 14px;
+  }
+
+  .frame h4 {
+    font-family: 'Fraunces', serif;
+    font-size: 1.05rem;
+    font-weight: 600;
+    margin: 0 0 8px;
+    color: var(--text-hi);
+  }
+
+  .frame p {
+    font-size: 12.5px;
+    line-height: 1.55;
+    color: var(--text-lo);
+    margin: 0;
+  }
+
+  @media (max-width: 900px) {
+    .filmstrip { grid-template-columns: 1fr 1fr; }
+  }
+  @media (max-width: 560px) {
+    .filmstrip { grid-template-columns: 1fr; }
+  }
+
+  /* ---------- Footer note ---------- */
+  .footnote {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 12px;
+    color: var(--text-lo);
+    line-height: 1.7;
+    border-top: 1px solid var(--thread);
+    padding-top: 24px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .card, .card:hover { transition: none; transform: none; }
+  }
+</style>
+</head>
+<body>
+
+<div class="wrap">
+
+  <header>
+    <div class="eyebrow">Design Challenge · Case File Selection</div>
+    <h1>Five lives. One problem worth solving.</h1>
+    <p class="lede">Pick one persona below. Apply design thinking, product sense, and real user research to design a digital, AI-powered solution built around their actual context — not an imagined one. Your solution will be judged on:</p>
+    <div class="criteria-row">
+      <div class="criteria-chip"><span class="dot"></span>Impact</div>
+      <div class="criteria-chip"><span class="dot"></span>Ease of use</div>
+      <div class="criteria-chip"><span class="dot"></span>Cost effectiveness</div>
+    </div>
+  </header>
+
+  <div class="section-label">Case files — choose one</div>
+
+  <div class="drawer" id="drawer"></div>
+
+  <div class="section-label">Deliverable — 5 slides</div>
+
+  <div class="filmstrip">
+    <div class="frame">
+      <div class="frame-no">01</div>
+      <h4>Problem to solve</h4>
+      <p>Who is it for, what are they struggling with today, and why does it matter.</p>
+    </div>
+    <div class="frame">
+      <div class="frame-no">02</div>
+      <h4>Solution</h4>
+      <p>Your idea in plain terms. What does it do, and why does it fit this person's life.</p>
+    </div>
+    <div class="frame">
+      <div class="frame-no">03</div>
+      <h4>Working demo / screens</h4>
+      <p>Show it, don't describe it. Screens, prototype, or a live walkthrough.</p>
+    </div>
+    <div class="frame">
+      <div class="frame-no">04</div>
+      <h4>Impact and numbers</h4>
+      <p>Who benefits, how much time or money saved, how many people reached.</p>
+    </div>
+    <div class="frame">
+      <div class="frame-no">05</div>
+      <h4>Roadmap</h4>
+      <p>What's built today, what's next, and what it would take to actually ship this.</p>
+    </div>
+  </div>
+
+  <div class="footnote">
+    NOTE — All personas are illustrative composites for this exercise. Teams should validate assumptions with real users where possible during the sprint.
+  </div>
+
+</div>
+
+<div class="overlay" id="overlay">
+  <div class="modal" id="modal"></div>
+</div>
+
+<script>
+const personas = [
+  {
+    tab: "Education",
+    color: "var(--tab-blue)",
+    caseNo: "CASE NO. 01 — TEACHER",
+    name: "Meena",
+    age: 42,
+    role: "Government school teacher, semi-urban",
+    teaser: "Teaches Classes 5 and 6 on one smartphone, with mixed-level students and too much paperwork.",
+    full: "Meena teaches Classes 5 and 6 at a government school in a semi-urban area. She has one smartphone, limited free time, and a classroom of students at very different learning levels. She wants to spend more of her day actually teaching, and less of it on administrative paperwork."
+  },
+  {
+    tab: "Elderly",
+    color: "var(--tab-gold)",
+    caseNo: "CASE NO. 02 — SENIOR CITIZEN",
+    name: "Ramesh",
+    age: 68,
+    role: "Lives alone, children in another city",
+    teaser: "Comfortable on WhatsApp daily, but avoids most other apps for fear of making mistakes.",
+    full: "Ramesh lives alone; his children live in another city. He uses WhatsApp every day and is comfortable with it, but avoids most other apps because he's worried about making a mistake he can't undo or understand."
+  },
+  {
+    tab: "PwD · Mobility",
+    color: "var(--tab-violet)",
+    caseNo: "CASE NO. 03 — EARLY CAREER, CEREBRAL PALSY",
+    name: "Prashanth",
+    age: 20,
+    role: "Final-year student, entering the job market",
+    teaser: "Cerebral palsy hasn't slowed his education — now he's preparing to compete for his first job.",
+    full: "Prashanth has cerebral palsy, which hasn't hindered his education. He's completing college soon and is gearing up to enter the job market — a transition with its own new set of challenges around access, confidence, and opportunity."
+  },
+  {
+    tab: "PwD · Visual",
+    color: "var(--tab-rose)",
+    caseNo: "CASE NO. 04 — PERSON WITH DISABILITY",
+    name: "Anita",
+    age: 29,
+    role: "Visually impaired, lives independently in a city",
+    teaser: "Confident with calls, messages and payments — but printed notices and new places still need someone else's help.",
+    full: "Anita is visually impaired and lives independently in a city. She uses her smartphone every day for calls, messages, and payments, but many everyday tasks — from reading printed notices to navigating unfamiliar places — still require help from others. She wants technology that makes her more independent without making things complicated."
+  },
+  {
+    tab: "Agriculture",
+    color: "var(--tab-green)",
+    caseNo: "CASE NO. 05 — SMALL FARMER",
+    name: "Ravi",
+    age: 46,
+    role: "Small farmer, seasonal crops",
+    teaser: "Surrounded by conflicting advice on weather, pests, and prices — wants guidance he can actually trust.",
+    full: "Ravi owns a small farm and grows seasonal crops. He relies on weather updates, advice from other farmers, and local suppliers when making decisions. He often receives conflicting information about crops, prices, pests, and government schemes. He wants simple, trustworthy guidance that fits his local conditions and helps him make better decisions."
+  }
+];
+
+const drawer = document.getElementById('drawer');
+const overlay = document.getElementById('overlay');
+const modal = document.getElementById('modal');
+
+personas.forEach((p, i) => {
+  const card = document.createElement('div');
+  card.className = 'card';
+  card.style.setProperty('--tab-color', p.color);
+  card.tabIndex = 0;
+  card.setAttribute('role', 'button');
+  card.setAttribute('aria-label', `Open case file for ${p.name}`);
+  card.innerHTML = `
+    <div class="tab-label">${p.tab}</div>
+    <div class="case-no">${p.caseNo}</div>
+    <h3>${p.name}, ${p.age}</h3>
+    <div class="role">${p.role}</div>
+    <p class="teaser">${p.teaser}</p>
+    <div class="expand-hint">Open case file →</div>
+  `;
+  const open = () => openModal(p);
+  card.addEventListener('click', open);
+  card.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); open(); } });
+  drawer.appendChild(card);
+});
+
+function openModal(p) {
+  modal.style.setProperty('--tab-color', p.color);
+  modal.innerHTML = `
+    <button class="close-btn" aria-label="Close">✕</button>
+    <div class="case-no">${p.caseNo}</div>
+    <h3>${p.name}, ${p.age}</h3>
+    <div class="role">${p.role}</div>
+    <p class="full-desc">${p.full}</p>
+    <button class="select-btn" id="selectBtn">Select this persona</button>
+  `;
+  overlay.classList.add('open');
+  modal.querySelector('.close-btn').addEventListener('click', closeModal);
+  modal.querySelector('#selectBtn').addEventListener('click', () => {
+    modal.querySelector('#selectBtn').textContent = `✓ ${p.name} selected`;
+    modal.querySelector('#selectBtn').style.background = '#3a5c42';
+  });
+}
+
+function closeModal() { overlay.classList.remove('open'); }
+overlay.addEventListener('click', e => { if (e.target === overlay) closeModal(); });
+document.addEventListener('keydown', e => { if (e.key === 'Escape') closeModal(); });
+</script>
+
+</body>
+</html>
