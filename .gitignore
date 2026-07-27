@@ -4,5 +4,5 @@ uploads/
 models/
 __pycache__
 __pycache__/
-caddy.exe
+caddy/
 logs/

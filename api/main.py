@@ -12,17 +12,20 @@ from fastapi.responses import Response
 import io
 import wave
 
+BASE_DIR = os.path.dirname(os.path.abspath(__file__))
 app = FastAPI()
 VISION_MODEL = "llava:7b"
 OLLAMA_URL = "http://localhost:11434/api/chat"
 MODEL = "gemma3:4b"
 
-UPLOAD_DIR = "C:/Hackathon/uploads"
+#UPLOAD_DIR = "C:/Hackathon/uploads"
+UPLOAD_DIR = os.path.join(BASE_DIR, "..", "uploads")
 os.makedirs(UPLOAD_DIR, exist_ok=True)
 
 # Load once at startup (not per-request — keeps things fast)
 whisper_model = WhisperModel("small", device="cpu", compute_type="int8")
-piper_voice = PiperVoice.load("C:/Hackathon/models/piper/en_voice.onnx")
+# piper_voice = PiperVoice.load("C:/Hackathon/models/piper/en_voice.onnx")
+piper_voice = PiperVoice.load(os.path.join(BASE_DIR, "..", "models", "piper", "en_voice.onnx"))
 
 class ChatRequest(BaseModel):
     message: str
